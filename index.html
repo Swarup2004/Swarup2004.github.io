@@ -24,7 +24,8 @@ p{margin:0}
 .soft{color:var(--soft)}
 a{color:inherit;text-decoration-color:var(--go);text-underline-offset:5px}
 #about{display:flex;flex-direction:column;justify-content:space-between;gap:56px}
-.foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(40px,14vw,220px);align-items:end}
+.top,.foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(40px,10vw,160px);align-items:end}.top{align-items:center}
+#me{display:block;width:100%;height:auto;max-height:42vh;object-fit:cover;object-position:45% 30%;border-radius:18px}
 .big{font-size:clamp(23px,2.5vw,34px);line-height:1.25;letter-spacing:-.02em;max-width:17em}
 .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(32px,6vw,88px);align-content:start}
 section:not(#about){padding-top:112px}
@@ -53,7 +54,7 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
 #stop{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 #gl{transition:opacity .6s}#gl.dim{opacity:.34}
 @media(max-width:1080px){.work li,.work li:nth-child(n+5){flex:0 1 calc(50% - 22px)}}
-@media(max-width:760px){.foot,.side{grid-template-columns:minmax(0,1fr)}h1{font-size:23vw}#about{gap:22vh}#cells{gap:3px;width:100%;max-width:350px}#cells button{flex:1}nav a{padding:10px 8px}}
+@media(max-width:760px){.top,.foot,.side{grid-template-columns:minmax(0,1fr)}h1{font-size:23vw}#about{gap:32px}#cells{gap:3px;width:100%;max-width:350px}#cells button{flex:1}nav a{padding:10px 8px}}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.work li,.work li:nth-child(n+5){flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t,.go a,#cells button::before{transition:none}}
 </style></head><body>
@@ -61,7 +62,7 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
 <nav aria-label="Pages"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <main>
 <section id="about">
-  <h1>Swarup<br>Patil</h1>
+  <div class="top"><h1>Swarup<br>Patil</h1><img id="me" src="swarup.jpg" width="600" height="420" alt="Swarup Patil standing by a mountain lake"></div>
   <div class="foot">
     <p class="big">I teach robots to see, decide and move. Arms, wheels, drones, and the chips inside them.</p>
     <div><p class="soft">Final-year Robotics student at Plaksha University, working across reinforcement learning, computer vision, embedded systems and controls. I'm also a singer-songwriter.</p>
