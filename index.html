@@ -64,7 +64,7 @@ form p{display:flex;flex-wrap:wrap;align-items:baseline;width:100%}form p input{
 input,textarea{font:inherit;letter-spacing:inherit;color:var(--go);background:none;border:0;border-bottom:2px solid #59606a;border-radius:0;padding:0 0 4px;flex:0 1 11em;resize:vertical}
 input::placeholder,textarea::placeholder{color:#7d848d;opacity:1}input:focus,textarea:focus{outline:0;border-color:var(--go)}
 .msg textarea{flex:1 1 100%;margin-top:10px;font-size:.62em;line-height:1.4;letter-spacing:-.01em}
-form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:13px 26px;border:0;border-radius:8px;background:var(--ink);color:#0b0c0e;cursor:pointer}form button:hover{background:var(--go)}
+form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:13px 26px;border:0;border-radius:8px;background:var(--ink);color:#0b0c0e;cursor:pointer}form button:hover{background:var(--go)}form button:disabled{opacity:.6;cursor:default}
 #said{min-height:1.6em;margin-top:12px}
 .end{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:28px}.end a{padding:8px 0}
 #stop{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
@@ -102,11 +102,12 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
   <li data-sketch="river"><h3><button type="button" aria-controls="info-river">River Pollution Mapping</button></h3><div class="info" id="info-river"><p class="tech">Ordinary kriging, OpenStreetMap, Streamlit</p><p class="soft">Ordinary kriging interpolates pollutant levels between river sampling points. Results are shown in a Streamlit and Folium app with a heatmap, flow arrows and hotspot detection.</p><p class="go"><a href="https://github.com/Swarup2004/punjab-water-kriging">View code</a></p></div></li>
 </ul></section>
 <section id="contact"><h2>Contact</h2>
-  <form id="mail">
-    <p>Hi Swarup, I'm <input id="sender" required autocomplete="name" placeholder="your name" aria-label="Your name"></p>
-    <p>You can reach me at <input id="reply" type="email" required autocomplete="email" placeholder="your email" aria-label="Your email"></p>
-    <p class="msg"><label for="message">I wanted to say</label><textarea id="message" rows="2" required placeholder="your message"></textarea></p>
-    <button>Send message</button>
+  <form id="mail" action="https://formspree.io/f/xqpbwvrp" method="POST">
+    <input type="text" name="_gotcha" id="trap" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <p>Hi Swarup, I'm <input id="sender" name="name" required autocomplete="name" placeholder="your name" aria-label="Your name"></p>
+    <p>You can reach me at <input id="reply" name="email" type="email" required autocomplete="email" placeholder="your email" aria-label="Your email"></p>
+    <p class="msg"><label for="message">I wanted to say</label><textarea id="message" name="message" rows="2" required placeholder="your message"></textarea></p>
+    <button id="send">Send message</button>
   </form>
   <p id="said" role="status"></p>
   <div class="foot"><div class="end"><a href="https://github.com/Swarup2004">github.com/Swarup2004</a><a href="https://www.linkedin.com/in/swarup-patil-28065237a/">LinkedIn</a><button id="stop" type="button">Pause background</button></div><div id="rate"><p id="ask">Rate this portfolio</p><div id="cells" role="group" aria-labelledby="ask"></div><p class="soft" id="score" aria-live="polite">Pick a square, 1 to 10.</p></div></div>
@@ -114,8 +115,6 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
 </main>
 <script src="three.min.js"></script><script src="scene.js"></script><script src="sketch.js"></script>
 <script>{
-// Paste a form endpoint here (Formspree or similar) once the site has its own host.
-const ENDPOINT='';
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // headings tilt toward the cursor
@@ -130,9 +129,9 @@ const cells=[...$('cells').children],paint=n=>cells.forEach((b,i)=>b.classList.t
 cells.forEach((b,i)=>{b.onpointerenter=()=>paint(i+1);b.onclick=()=>{mine=i+1;try{localStorage.setItem('rating',mine)}catch{}show()}});$('cells').onpointerleave=show;show();
 
 // contact form
-$('mail').onsubmit=async e=>{e.preventDefault();const say=t=>$('said').textContent=t;
-if(!ENDPOINT)return say('Preview only: this message was not sent. The form is not connected yet.');
-say('Sending...');try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:$('sender').value,email:$('reply').value,message:$('message').value})});if(!r.ok)throw 0;$('mail').reset();say('Message sent. Thank you!')}catch{say('That did not send. Please try again.')}};
+$('mail').onsubmit=async e=>{e.preventDefault();const f=$('mail'),b=$('send'),say=t=>$('said').textContent=t;if(b.disabled)return;b.disabled=true;say('Sending...');
+try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){f.reset();say('Message sent. Thank you!')}else{const d=await r.json().catch(()=>({}));say(r.status===429?'Too many messages right now. Please try again in a minute.':d.errors?.some(x=>x.field==='email')?'Please check your email address and try again.':'That did not send. Please try again.')}}
+catch{say('That did not send. Please check your connection and try again.')}b.disabled=false};
 
 // current page in the menu
 const links=[...document.querySelectorAll('nav a')],parts=[...document.querySelectorAll('section')],seen=new IntersectionObserver(()=>{const at=parts.find(p=>p.getBoundingClientRect().bottom>innerHeight/2)||parts.at(-1);$('gl').classList.toggle('dim',at.id!=='about');$('gl').classList.toggle('faint',at.id==='projects');links.forEach(a=>a.hash==='#'+at.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-50% 0px -50% 0px'});
