@@ -17,7 +17,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--go);te
 main{position:relative}
 section{min-height:100vh;min-height:100svh;max-width:1320px;margin:auto;padding:96px clamp(20px,4.5vw,64px) 124px;text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 h1,h2,h3{margin:0;font-weight:600;line-height:1;letter-spacing:-.04em;width:fit-content;max-width:100%}
-h1{font-size:clamp(56px,13.2vw,190px);letter-spacing:-.055em;line-height:.9}
+h1{font-size:clamp(56px,min(13.2vw,20.5vh),190px);letter-spacing:-.055em;line-height:.9}
 h2{font-size:clamp(46px,7vw,92px)}h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
 .t{display:inline-block;transition:transform .35s ease-out;will-change:transform}
 p{margin:0}
@@ -26,16 +26,17 @@ a{color:inherit;text-decoration-color:var(--go);text-underline-offset:5px}
 #about{display:flex;flex-direction:column;justify-content:space-between;gap:56px}
 .foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(40px,14vw,220px);align-items:end}
 .big{font-size:clamp(23px,2.5vw,34px);line-height:1.25;letter-spacing:-.02em;max-width:17em}
-.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(32px,6vw,88px);align-content:center}
-.jobs{display:grid;gap:34px;padding-top:8px}
-.jobs p{max-width:31em;margin-top:6px}
-#projects{display:flex;flex-direction:column;justify-content:center;gap:44px}
-.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:28px 48px}
-.lead div{max-width:25em}
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,60px)}
-.work p,.lead p{margin-top:8px;font-size:17px;line-height:1.5}
-.work a,.lead a{display:inline-block;padding:9px 0;font-size:16px}
-:focus-visible{outline:2px solid var(--go);outline-offset:4px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(32px,6vw,88px);align-content:start}
+section:not(#about){padding-top:112px}
+.jobs{display:grid;gap:26px;padding-top:6px}
+.jobs p{max-width:33em;margin-top:4px}.at{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px}.at span{color:var(--soft)}
+#projects h2{margin-bottom:40px}
+.work{display:flex;flex-wrap:wrap;gap:34px clamp(24px,3vw,44px)}
+.work li{display:flex;flex-direction:column;flex:1 1 calc(25% - 44px)}.work li:nth-child(n+5){flex-basis:calc(33.3% - 44px)}
+.work p{margin-top:8px;font-size:17px;line-height:1.45}
+.work .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:16px}
+.go a{display:inline-block;padding:9px 16px 11px;font-size:16px;line-height:1.4;background:var(--bg);border:1.5px solid #fff;border-radius:12px;box-shadow:0 5px 0 -1px var(--go),0 12px 18px -6px color-mix(in srgb,var(--go) 60%,transparent);text-shadow:none;transition:transform .15s,box-shadow .15s}
+.go a:hover{transform:translateY(3px);box-shadow:0 2px 0 -1px var(--go),0 6px 12px -4px color-mix(in srgb,var(--go) 60%,transparent)}
 ul{list-style:none;margin:0;padding:0}
 #rate{margin-top:26px}
 #cells{display:flex;gap:6px;margin:10px 0 6px;width:fit-content}
@@ -51,10 +52,10 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
 .end{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:28px}.end a{padding:8px 0}
 #stop{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 #gl{transition:opacity .6s}#gl.dim{opacity:.34}
-@media(max-width:960px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.foot,.side{grid-template-columns:minmax(0,1fr)}h1{font-size:23vw}#about{gap:22vh}.work{gap:32px 24px}#cells{gap:3px;width:100%;max-width:350px}#cells button{flex:1}nav a{padding:10px 8px}}
-@media(max-width:560px){.work,form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t,#cells button::before{transition:none}}
+@media(max-width:1080px){.work li,.work li:nth-child(n+5){flex:0 1 calc(50% - 22px)}}
+@media(max-width:760px){.foot,.side{grid-template-columns:minmax(0,1fr)}h1{font-size:23vw}#about{gap:22vh}#cells{gap:3px;width:100%;max-width:350px}#cells button{flex:1}nav a{padding:10px 8px}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.work li,.work li:nth-child(n+5){flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t,.go a,#cells button::before{transition:none}}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
 <nav aria-label="Pages"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
@@ -62,27 +63,27 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
 <section id="about">
   <h1>Swarup<br>Patil</h1>
   <div class="foot">
-    <p class="big">I build robots, mostly ones that fly, and the control software that keeps them in the air.</p>
-    <div><p class="soft">Final-year Robotics student at Plaksha University. It started with an electronics kit from my dad. I'm also a singer-songwriter.</p>
+    <p class="big">I teach robots to see, decide and move. Arms, wheels, drones, and the chips inside them.</p>
+    <div><p class="soft">Final-year Robotics student at Plaksha University, working across reinforcement learning, computer vision, embedded systems and controls. I'm also a singer-songwriter.</p>
     <div id="rate"><p id="ask">Rate this portfolio</p><div id="cells" role="group" aria-labelledby="ask"></div><p class="soft" id="score" aria-live="polite">Pick a square, 1 to 10.</p></div></div>
   </div>
 </section>
 <section id="experience" class="side"><h2>Experience</h2><ul class="jobs">
-  <li><h3>Embedded vision intern</h3><p class="soft">Summer 2026. Car detection for traffic lights on an STM32N6 chip. When the camera link failed, I built a second pipeline over UART.</p></li>
-  <li><h3>Drone controls intern</h3><p class="soft">Attitude and position control for a tethered drone, with a ground station that manages cable tension.</p></li>
-  <li><h3>Robotics head, Science on Wheels</h3><p class="soft">Hands-on robotics for government schools across Punjab.</p></li>
-  <li><h3>Teaching fellow, Plaksha</h3><p class="soft">Supported fellow students in their courses.</p></li>
-  <li><h3>Atal Tinkering Lab head</h3><p class="soft">From class 9. Taught microcontrollers to over 100 students and teachers.</p></li>
+  <li><h3>Research Intern, Embedded Vision</h3><p class="at">Dixon IoT Lab, Plaksha<span>Jun to Aug 2026</span></p><p class="soft">Ran an object detection model on an STM32N6 chip, cutting inference time from about 800 ms to 100 ms.</p></li>
+  <li><h3>Robotics Intern, Industrial Arm</h3><p class="at">HDFC Innovation Hub, Plaksha<span>2025 to present</span></p><p class="soft">Built a pipeline that scans an object in 3D and plans the path of a 6-axis arm. Setup time fell by about 70%.</p></li>
+  <li><h3>Robotics Domain Head</h3><p class="at">Science on Wheels, Plaksha<span>2025 to present</span></p><p class="soft">Lead robotics outreach for government schools in Punjab. Built RoboSim, a robot simulator that runs in the browser.</p></li>
+  <li><h3>Teaching Fellow</h3><p class="at">Plaksha University<span>2026</span></p><p class="soft">Ran tutorials, lab sessions and doubt-clearing for undergraduates.</p></li>
+  <li><h3>Robotics Tutor</h3><p class="at">Young Technology Scholars, Plaksha<span>May to Jul 2023</span></p><p class="soft">Designed and taught a hands-on robotics course for 200 students.</p></li>
 </ul></section>
-<section id="projects">
-  <div class="lead"><h2>Projects</h2><div><h3>Crazyformation</h3><p class="soft">Four palm-sized drones that fly five formations together without hitting each other.</p><a href="https://claude.ai/artifact/2imEF7HLAYp2fbtg2JDS4S">Watch simulation</a></div></div>
+<section id="projects"><h2>Projects</h2>
   <ul class="work">
-  <li><h3>Fault-tolerant quadrotor</h3><p class="soft">Stays up when a motor loses 58% of its thrust, with half the position error of PID alone. In simulation.</p></li>
-  <li><h3>Diffusion robot motion</h3><p class="soft">A robot arm that plans around obstacles it has never seen, solving 97% of tests. Reproduces a 2023 paper.</p><a href="https://github.com/Swarup2004/diffusion-robot-motion">View code</a></li>
-  <li><h3>Smart product pricing</h3><p class="soft">Predicts a price from a product's photo and description.</p><a href="https://github.com/Swarup2004/Deep_Learning_25">View code</a></li>
-  <li><h3>RoboSim</h3><p class="soft">A browser robot simulator that school students program with blocks. Built with a team.</p></li>
-  <li><h3>SLAM robot</h3><p class="soft">Maps a space and finds itself in it with LiDAR, wheel encoders and ROS 2.</p></li>
-  <li><h3>AvalancheEgg</h3><p class="soft">Sends a buried person's vital signs to a rescuer's handheld scanner.</p></li>
+  <li><h3>Robot Arm Motion Planning</h3><p class="soft">A 7-joint arm that plans around obstacles it has never seen, using a diffusion model. Solved 97% of tests, reproducing a 2023 paper.</p><p class="go"><a href="https://github.com/Swarup2004/diffusion-robot-motion">View code</a></p></li>
+  <li><h3>Product Price Prediction</h3><p class="soft">Reads a product's photo and description and predicts its price, using a language model and two vision models.</p><p class="go"><a href="https://github.com/Swarup2004/Deep_Learning_25">View code</a></p></li>
+  <li><h3>Fault-Tolerant Flight Control</h3><p class="soft">A learned controller that handles a motor losing 58% of its thrust, with half the position error of PID alone. In simulation.</p><p class="go"><a href="https://github.com/Swarup2004/RL-Based-Fault-Tolerant-Control-of-a-Quadrotor">View code</a></p></li>
+  <li><h3>Wheeled Robot Navigation</h3><p class="soft">Drives a two-wheeled robot to a target position and heading using only its wheel encoders.</p><p class="go"><a href="https://github.com/Swarup2004/Controls_Differential_Drive_robot">View code</a></p></li>
+  <li><h3>Drone Swarm Formations</h3><p class="soft">Four palm-sized drones that fly five formations together, with a safety filter that stops collisions.</p><p class="go"><a href="https://github.com/Swarup2004/Crazyflie_Formation_Swarm_Drones">View code</a><a href="https://claude.ai/artifact/2imEF7HLAYp2fbtg2JDS4S">Watch simulation</a></p></li>
+  <li><h3>Cooperative Search with RL</h3><p class="soft">Three drones that split up and search a room together. Trained only in simulation, then flown for real.</p><p class="go"><a href="https://github.com/Swarup2004/marlas-sim-to-real">View code</a></p></li>
+  <li><h3>River Pollution Mapping</h3><p class="soft">Estimates water quality between measured points along a river and shows it on an interactive map.</p><p class="go"><a href="https://github.com/Swarup2004/punjab-water-kriging">View code</a></p></li>
 </ul></section>
 <section id="contact" class="side"><div><h2>Contact</h2><div class="end"><a href="https://github.com/Swarup2004">github.com/Swarup2004</a><button id="stop" type="button">Pause background</button></div></div>
   <div><form id="mail"><label>Your name<input id="sender" required autocomplete="name"></label><label>Your email<input id="reply" type="email" required autocomplete="email"></label><label class="wide">Message<textarea id="message" rows="6" required></textarea></label><button>Send message</button></form><p id="said" role="status"></p></div>
