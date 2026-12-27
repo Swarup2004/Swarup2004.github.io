@@ -75,8 +75,8 @@ window.makeScene = (canvas) => {
   // drones
   const makeDrone = (i) => {
     const g = new T.Group(), props = []; scene.add(g);
-    // each drone has two LED pairs, each a bright core with a soft halo
-    const leds = [0, 1].map(() => ({ core: new T.MeshBasicMaterial(), halo: new T.MeshBasicMaterial({ transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false }) }));
+    // three arms carry one LED each, in a fixed colour: green, red, yellow. The fourth has none.
+    const leds = [0x35e06a, 0xff3b30, 0xffc928].map(c => { const hex = new T.Color(c).convertSRGBToLinear(); return { hex, core: new T.MeshBasicMaterial(), halo: new T.MeshBasicMaterial({ color: hex, transparent: true, blending: T.AdditiveBlending, depthWrite: false }) }; });
     put(g, cap(.13, .16), shell, 0, .02, 0, 1, 1, .62).rotation.x = Math.PI / 2;
     put(g, new T.BoxGeometry(.2, .07, .26), dark, 0, -.08, 0);
     put(g, ball, dark, 0, -.06, .2, .055, .055, .055); put(g, ball, glow, 0, -.06, .245, .02, .02, .02);
@@ -84,8 +84,8 @@ window.makeScene = (canvas) => {
       const a = Math.PI / 4 + n * Math.PI / 2, x = Math.cos(a) * .42, z = Math.sin(a) * .42;
       const arm = put(g, cyl(.028, .035, .42), dark, x / 2, 0, z / 2); arm.rotation.set(0, -a, Math.PI / 2, 'YXZ');
       put(g, cyl(.055, .06, .1), shell, x, .03, z);
-      const led = leds[n % 2];
-      put(g, ball, led.core, x * 1.08, -.035, z * 1.08, .042, .042, .042); put(g, ball, led.halo, x * 1.08, -.035, z * 1.08, .11, .11, .11);
+      const led = leds[n];
+      if (led) { put(g, ball, led.core, x * 1.08, -.035, z * 1.08, .05, .05, .05); put(g, ball, led.halo, x * 1.08, -.035, z * 1.08, .13, .13, .13); }
       const p = new T.Group(); p.position.set(x, .1, z); g.add(p);
       put(p, new T.BoxGeometry(.5, .008, .04), dark); put(p, cyl(.25, .25, .004), disc); props.push(p);
     }
@@ -95,7 +95,7 @@ window.makeScene = (canvas) => {
   const hover = (d, t, dt, px, py) => {
     const hh = -d.z * half, hw = hh * W / H, mx = (px / W * 2 - 1) * hw, my = -(py / H * 2 - 1) * hh;
     const tx = Math.sin(t * d.sx + d.a) * hw * .86, ty = Math.sin(t * d.sy + d.b) * hh * .72 + Math.sin(t * 1.9 + d.a) * .06;
-    // LEDs: green going up, red going down, yellow and red in turn while the cursor is on the drone
+    // LEDs: green blinks going up, red going down, yellow and red take turns while dodging the cursor
     const climb = Math.cos(t * d.sy + d.b); if (Math.abs(climb) > .12) d.dir = Math.sign(climb);
     const qx = d.x - mx, qy = d.y - my, q = Math.hypot(qx, qy) || 1, near = hh * .5;   // dodge the cursor
     const f = px > -900 && q < near ? (1 - q / near) * 26 : 0;
@@ -104,9 +104,10 @@ window.makeScene = (canvas) => {
     d.x += d.vx * dt; d.y += d.vy * dt;
     if (!d.on) { d.on = 1; d.x = tx; d.y = ty; }
     const warn = t < d.alert, half2 = (t * 2.5) % 1 < .5, on = (t * .9 + d.a) % 1 < .55 || !dt;
-    d.leds.forEach((l, n) => {
-      const hex = warn ? (half2 === !n ? 0xffc928 : 0xff3b30) : on ? (d.dir > 0 ? 0x35e06a : 0xff3b30) : 0x14181c;
-      l.core.color.setHex(hex).convertSRGBToLinear(); l.halo.color.copy(l.core.color); l.halo.opacity = warn ? .5 : on ? .34 : 0;
+    d.leds.forEach((l, n) => {   // n: 0 green, 1 red, 2 yellow
+      const lit = warn ? (n === 1 ? half2 : n === 2 && !half2) : on && n === (d.dir > 0 ? 0 : 1);
+      if (lit) l.core.color.copy(l.hex); else l.core.color.copy(l.hex).multiplyScalar(.12);
+      l.halo.opacity = lit ? .5 : 0;
     });
     d.g.position.set(d.x, d.y, d.z);
     const c = (n) => Math.max(-.6, Math.min(.6, n));
