@@ -97,8 +97,10 @@ window.makeScene = (canvas) => {
     const tx = Math.sin(t * d.sx + d.a) * hw * .86, ty = Math.sin(t * d.sy + d.b) * hh * .72 + Math.sin(t * 1.9 + d.a) * .06;
     // LEDs: green going up, red going down, yellow and red in turn while the cursor is on the drone
     const climb = Math.cos(t * d.sy + d.b); if (Math.abs(climb) > .12) d.dir = Math.sign(climb);
-    if (px > -900 && Math.hypot(d.x - mx, d.y - my) < Math.max(.75, hh * .2)) d.alert = t + .8;
-    d.vx += ((tx - d.x) * 2.2 - d.vx * 2.4) * dt; d.vy += ((ty - d.y) * 2.2 - d.vy * 2.4) * dt;
+    const qx = d.x - mx, qy = d.y - my, q = Math.hypot(qx, qy) || 1, near = hh * .5;   // dodge the cursor
+    const f = px > -900 && q < near ? (1 - q / near) * 26 : 0;
+    if (f > 2) d.alert = t + .8;   // flash yellow and red while dodging
+    d.vx += ((tx - d.x) * 2.2 - d.vx * 2.4 + qx / q * f) * dt; d.vy += ((ty - d.y) * 2.2 - d.vy * 2.4 + qy / q * f) * dt;
     d.x += d.vx * dt; d.y += d.vy * dt;
     if (!d.on) { d.on = 1; d.x = tx; d.y = ty; }
     const warn = t < d.alert, half2 = (t * 2.5) % 1 < .5, on = (t * .9 + d.a) % 1 < .55 || !dt;
