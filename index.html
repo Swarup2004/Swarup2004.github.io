@@ -33,9 +33,10 @@ ul{list-style:none;margin:0;padding:0}
 .at{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px}.at span{color:var(--soft)}
 li{display:flex;flex-direction:column}li p{margin-top:8px;font-size:17px;line-height:1.5}li .at{font-size:16px}
 /* size follows importance */
-#experience{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,72px);align-items:start;padding-top:112px;padding-bottom:40px}
+#experience{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,72px);align-items:start;padding-top:96px;padding-bottom:32px}
 #experience h2{margin:0}
-.jobs{display:grid;gap:26px;padding-top:6px}.jobs h3{font-size:24px}.jobs p{max-width:33em;margin-top:4px;font-size:18px;line-height:1.6}.jobs .at{font-size:16px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}.now{margin:0;font-size:clamp(18px,1.7vw,23px);line-height:1.35;font-weight:500}.now span{color:var(--go)}
+.jobs{display:grid;gap:20px;padding-top:6px}.jobs h3{font-size:23px}.jobs p{max-width:37em;margin-top:3px;font-size:17px;line-height:1.5}.jobs .at{font-size:16px}
 /* projects: titles on the left, a live sketch of the chosen one on the right */
 #projects{position:relative;display:flex;flex-direction:column;min-height:max(100svh,700px)}
 .work{display:grid;gap:clamp(4px,1vh,12px);justify-items:start;margin:auto 0;width:42%}
@@ -79,13 +80,14 @@ form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:
 <nav aria-label="Pages"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <main>
 <section id="about">
-  <h1>Swarup Patil</h1>
+  <div class="top"><h1>Swarup Patil</h1><p class="now">Incoming Intern<br><span>Mercedes-Benz R&amp;D India</span></p></div>
   <div class="trio">
     <img id="me" src="swarup.jpg" width="600" height="420" alt="Swarup Patil standing by a mountain lake">
     <div><p class="big">I teach robots to see, decide and move. Arms, wheels, drones, and the chips inside them.</p><p class="soft bio">Final-year Robotics student at Plaksha University.<br>Also a singer-songwriter.</p><p class="go cv"><a href="Swarup_Patil_CV.pdf" target="_blank" rel="noopener">View resume</a></p></div>
   </div>
 </section>
 <section id="experience"><h2>Experience</h2><ul class="jobs">
+  <li><h3>Incoming Intern</h3><p class="at">Mercedes-Benz R&amp;D India</p></li>
   <li><h3>Research Intern, Embedded Vision</h3><p class="at">Dixon IoT Lab, Plaksha<span>Jun to Aug 2026</span></p><p class="soft">Ran an object detection model on an STM32N6 chip, cutting inference time from about 800 ms to 100 ms.</p></li>
   <li><h3>Robotics Intern, Industrial Arm</h3><p class="at">HDFC Innovation Hub, Plaksha<span>2025 to present</span></p><p class="soft">Built a pipeline that scans an object in 3D and plans the path of a 6-axis arm. Setup time fell by about 70%.</p></li>
   <li><h3>Robotics Domain Head</h3><p class="at">Science on Wheels, Plaksha<span>2025 to present</span></p><p class="soft">Lead robotics outreach for government schools in Punjab. Built RoboSim, a robot simulator that runs in the browser.</p></li>
