@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Swarup Patil</title>
+<meta name="claude:search" content="A dark, minimal personal portfolio for a robotics engineer with four full-screen pages: about, experience, projects and contact. Grains on the screen scatter from the cursor, headings tilt under it, an activity grid fills up and a solid 3D humanoid flies off into the center among small drones. Visitors can leave a rating and write a message. Also: developer portfolio, personal website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--ink:#f1f2f3;--soft:#a9adb3;--line:#2a2d32;--go:#4cc764}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+nav{position:fixed;z-index:2;top:0;left:0;right:0;display:flex;justify-content:center;gap:clamp(4px,2vw,20px);padding:10px 8px;background:linear-gradient(var(--bg) 55%,transparent)}
+nav a{padding:10px 12px;font-size:16px;color:var(--soft);text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--go);text-decoration-thickness:2px;text-underline-offset:8px}
+main{position:relative}
+section{min-height:100vh;min-height:100svh;max-width:1320px;margin:auto;padding:96px clamp(20px,4.5vw,64px) 124px;text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
+h1,h2,h3{margin:0;font-weight:600;line-height:1;letter-spacing:-.04em;width:fit-content;max-width:100%}
+h1{font-size:clamp(56px,13.2vw,190px);letter-spacing:-.055em;line-height:.9}
+h2{font-size:clamp(46px,7vw,92px)}h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.t{display:inline-block;transition:transform .35s ease-out;will-change:transform}
+p{margin:0}
+.soft{color:var(--soft)}
+a{color:inherit;text-decoration-color:var(--go);text-underline-offset:5px}
+#about{display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(40px,14vw,220px);align-items:end}
+.big{font-size:clamp(23px,2.5vw,34px);line-height:1.25;letter-spacing:-.02em;max-width:17em}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(32px,6vw,88px);align-content:center}
+.jobs{display:grid;gap:34px;padding-top:8px}
+.jobs p{max-width:31em;margin-top:6px}
+#projects{display:flex;flex-direction:column;justify-content:center;gap:44px}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:28px 48px}
+.lead div{max-width:25em}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,60px)}
+.work p,.lead p{margin-top:8px;font-size:17px;line-height:1.5}
+.work a,.lead a{display:inline-block;padding:9px 0;font-size:16px}
+:focus-visible{outline:2px solid var(--go);outline-offset:4px}
+ul{list-style:none;margin:0;padding:0}
+#rate{margin-top:26px}
+#cells{display:flex;gap:6px;margin:10px 0 6px;width:fit-content}
+#cells button{width:32px;height:44px;padding:6px 0;border:0;background:none;cursor:pointer}
+#cells button::before{content:'';display:block;height:32px;border-radius:6px;background:#1b1e22;box-shadow:inset 0 0 0 1px #3a3f46;transition:background .15s,transform .15s}
+#cells button.on::before{background:color-mix(in srgb,var(--go) var(--p),#12351c);box-shadow:none}
+#cells button:hover::before{transform:translateY(-3px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-shadow:none}
+label{display:grid;gap:8px;color:var(--soft);font-size:16px}.wide{grid-column:1/-1}
+input,textarea{font:inherit;color:var(--ink);background:#121417;border:1px solid #3a3f46;border-radius:8px;padding:11px 14px;width:100%;resize:vertical}
+form button{font:500 17px Geist,system-ui,sans-serif;justify-self:start;padding:13px 26px;border:0;border-radius:8px;background:var(--ink);color:#0b0c0e;cursor:pointer}form button:hover{background:var(--go)}
+#said{min-height:1.6em;margin-top:12px}
+.end{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:28px}.end a{padding:8px 0}
+#stop{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+#gl{transition:opacity .6s}#gl.dim{opacity:.34}
+@media(max-width:960px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.foot,.side{grid-template-columns:minmax(0,1fr)}h1{font-size:23vw}#about{gap:22vh}.work{gap:32px 24px}#cells{gap:3px;width:100%;max-width:350px}#cells button{flex:1}nav a{padding:10px 8px}}
+@media(max-width:560px){.work,form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t,#cells button::before{transition:none}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
+<nav aria-label="Pages"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="about">
+  <h1>Swarup<br>Patil</h1>
+  <div class="foot">
+    <p class="big">I build robots, mostly ones that fly, and the control software that keeps them in the air.</p>
+    <div><p class="soft">Final-year Robotics student at Plaksha University. It started with an electronics kit from my dad. I'm also a singer-songwriter.</p>
+    <div id="rate"><p id="ask">Rate this portfolio</p><div id="cells" role="group" aria-labelledby="ask"></div><p class="soft" id="score" aria-live="polite">Pick a square, 1 to 10.</p></div></div>
+  </div>
+</section>
+<section id="experience" class="side"><h2>Experience</h2><ul class="jobs">
+  <li><h3>Embedded vision intern</h3><p class="soft">Summer 2026. Car detection for traffic lights on an STM32N6 chip. When the camera link failed, I built a second pipeline over UART.</p></li>
+  <li><h3>Drone controls intern</h3><p class="soft">Attitude and position control for a tethered drone, with a ground station that manages cable tension.</p></li>
+  <li><h3>Robotics head, Science on Wheels</h3><p class="soft">Hands-on robotics for government schools across Punjab.</p></li>
+  <li><h3>Teaching fellow, Plaksha</h3><p class="soft">Supported fellow students in their courses.</p></li>
+  <li><h3>Atal Tinkering Lab head</h3><p class="soft">From class 9. Taught microcontrollers to over 100 students and teachers.</p></li>
+</ul></section>
+<section id="projects">
+  <div class="lead"><h2>Projects</h2><div><h3>Crazyformation</h3><p class="soft">Four palm-sized drones that fly five formations together without hitting each other.</p><a href="https://claude.ai/artifact/2imEF7HLAYp2fbtg2JDS4S">Watch simulation</a></div></div>
+  <ul class="work">
+  <li><h3>Fault-tolerant quadrotor</h3><p class="soft">Stays up when a motor loses 58% of its thrust, with half the position error of PID alone. In simulation.</p></li>
+  <li><h3>Diffusion robot motion</h3><p class="soft">A robot arm that plans around obstacles it has never seen, solving 97% of tests. Reproduces a 2023 paper.</p><a href="https://github.com/Swarup2004/diffusion-robot-motion">View code</a></li>
+  <li><h3>Smart product pricing</h3><p class="soft">Predicts a price from a product's photo and description.</p><a href="https://github.com/Swarup2004/Deep_Learning_25">View code</a></li>
+  <li><h3>RoboSim</h3><p class="soft">A browser robot simulator that school students program with blocks. Built with a team.</p></li>
+  <li><h3>SLAM robot</h3><p class="soft">Maps a space and finds itself in it with LiDAR, wheel encoders and ROS 2.</p></li>
+  <li><h3>AvalancheEgg</h3><p class="soft">Sends a buried person's vital signs to a rescuer's handheld scanner.</p></li>
+</ul></section>
+<section id="contact" class="side"><div><h2>Contact</h2><div class="end"><a href="https://github.com/Swarup2004">github.com/Swarup2004</a><button id="stop" type="button">Pause background</button></div></div>
+  <div><form id="mail"><label>Your name<input id="sender" required autocomplete="name"></label><label>Your email<input id="reply" type="email" required autocomplete="email"></label><label class="wide">Message<textarea id="message" rows="6" required></textarea></label><button>Send message</button></form><p id="said" role="status"></p></div>
+</section>
+</main>
+<script src="three.min.js"></script><script src="scene.js"></script>
+<script>{
+// Paste a form endpoint here (Formspree or similar) once the site has its own host.
+const ENDPOINT='';
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// headings tilt toward the cursor
+document.querySelectorAll('h1,h2,h3').forEach(h=>{const s=document.createElement('span');s.className='t';s.append(...h.childNodes);h.append(s);if(still)return;
+h.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.transform=`perspective(500px) rotateX(${-y*32}deg) rotateY(${x*32}deg) translateZ(14px)`});
+h.addEventListener('pointerleave',()=>s.style.transform='')});
+
+// rating, remembered in this browser
+let mine=0;try{mine=+localStorage.getItem('rating')||0}catch{}
+$('cells').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" style="--p:${10+i*10}%" aria-label="${i+1} out of 10"></button>`).join('');
+const cells=[...$('cells').children],paint=n=>cells.forEach((b,i)=>b.classList.toggle('on',i<n)),show=()=>{paint(mine);cells.forEach((b,i)=>b.setAttribute('aria-pressed',i+1===mine));if(mine)$('score').textContent=`You gave it ${mine} out of 10. Thank you!`};
+cells.forEach((b,i)=>{b.onpointerenter=()=>paint(i+1);b.onclick=()=>{mine=i+1;try{localStorage.setItem('rating',mine)}catch{}show()}});$('cells').onpointerleave=show;show();
+
+// contact form
+$('mail').onsubmit=async e=>{e.preventDefault();const say=t=>$('said').textContent=t;
+if(!ENDPOINT)return say('Preview only: this message was not sent. The form is not connected yet.');
+say('Sending...');try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:$('sender').value,email:$('reply').value,message:$('message').value})});if(!r.ok)throw 0;$('mail').reset();say('Message sent. Thank you!')}catch{say('That did not send. Please try again.')}};
+
+// current page in the menu
+const links=[...document.querySelectorAll('nav a')],seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$('gl').classList.toggle('dim',e.target.id!=='about');links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('section').forEach(s=>seen.observe(s));
+
+// background
+const c=$('sky'),g=c.getContext('2d'),R=Math.random;let W,H,grains=[],bits=[],px=-999,py=-999,grid=[],cols=0;
+const words=['PID','ROS 2','EKF','PPO','{ }','0x2B','git push','SLAM','100 Hz','F = ma','</>','STM32'];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=W;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+if(w!==W){grains=Array.from({length:Math.min(1500,W*H/800|0)},()=>{const x=R()*W,y=R()*H;return{x,y,hx:x,hy:y,vx:0,vy:0,s:R()<.12?2:1.2,a:.2+R()*.5}});
+bits=words.slice(0,W<760?6:12).map((w,i)=>({w,x:R()*W,y:R()*H,vx:(R()-.5)*14,vy:-5-R()*9,k:i%4,r:R()*6}));
+cols=Math.ceil(W/14);grid=Array.from({length:cols*7},()=>({at:0,l:1+(R()*4|0),skip:R()<.28}))}};
+const greens=['','#12351c','#1a5a2b','#268a3e','#4cc764'];
+const activity=t=>{const cyc=t%46,n=cyc/38*cols*7,fade=cyc>42?1-(cyc-42)/4:1,y=H-7*14-8;for(let i=0;i<cols*7;i++){const q=grid[i],x=(i/7|0)*14+3,on=i<n&&!q.skip,age=n-i;g.globalAlpha=on?fade*.24:.4;g.fillStyle=on?(age<10?greens[4]:greens[q.l]):'#17191d';g.fillRect(x,y+i%7*14,10,10);if(on&&fade<1){g.globalAlpha=(1-fade)*.4;g.fillStyle='#17191d';g.fillRect(x,y+i%7*14,10,10)}}g.globalAlpha=1};
+const float=(b,dt,t)=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-40){b.y=H+40;b.x=R()*W}if(b.x<-90)b.x=W+80;if(b.x>W+90)b.x=-80;g.save();g.translate(b.x,b.y);g.globalAlpha=.3;g.strokeStyle=g.fillStyle='#8b929b';g.lineWidth=1.4;
+if(b.k===1){g.rotate(b.r+t*.3);g.beginPath();for(let i=0;i<=32;i++){const a=i/32*6.2832,r=(i%4<2)?17:13;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.stroke();g.beginPath();g.arc(0,0,5,0,7);g.stroke()}
+else if(b.k===3){g.beginPath();for(let i=-30;i<=30;i++)g.lineTo(i,Math.sin(i*.2+t*2+b.r)*9);g.stroke()}
+else{g.font='500 15px Geist,system-ui,sans-serif';g.fillText(b.w,0,0)}g.restore()};
+const grain=dt=>{g.fillStyle='#d5d9de';for(const p of grains){const dx=p.x-px,dy=p.y-py,q=dx*dx+dy*dy;if(q<16900&&q>.1){const d=Math.sqrt(q),f=(1-d/130)*2600*dt/d;p.vx+=dx*f;p.vy+=dy*f}p.vx+=((p.hx-p.x)*9-p.vx*3.2)*dt;p.vy+=((p.hy-p.y)*9-p.vy*3.2)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=p.a;g.fillRect(p.x,p.y,p.s,p.s)}g.globalAlpha=1};
+const world=window.makeScene?.($('gl'));let clock=1.5,last=0,run=!still,id=0;
+const draw=dt=>{g.clearRect(0,0,W,H);activity(clock);bits.forEach(b=>float(b,dt,clock));grain(dt);world?.draw(clock,dt,px,py)};
+const loop=ms=>{const dt=Math.min(.033,(ms-last)/1000||.016);last=ms;clock+=dt;draw(dt);if(run)id=requestAnimationFrame(loop)};
+const fit=()=>{size();world?.size(W,H)};fit();draw(0);if(still){clock=4.5;draw(0)}if(run)id=requestAnimationFrame(loop);
+const label=()=>$('stop').textContent=run?'Pause background':'Play background';label();
+$('stop').onclick=()=>{run=!run;cancelAnimationFrame(id);last=0;label();if(run)id=requestAnimationFrame(loop)};
+addEventListener('resize',()=>{fit();if(!run)draw(0)});
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
+const gone=()=>{px=py=-999};document.documentElement.addEventListener('pointerleave',gone);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')gone()});addEventListener('pointercancel',gone);
+addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;for(const p of grains){const dx=p.x-px,dy=p.y-py,d=Math.hypot(dx,dy)||1;if(d<320){const f=(1-d/320)*900/d;p.vx+=dx*f;p.vy+=dy*f}}});
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a&&v(e)!==b){e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+</body></html>
