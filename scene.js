@@ -13,7 +13,6 @@ window.makeScene = (canvas) => {
   const shell = new T.MeshStandardMaterial({ color: 0x69727d, roughness: .45, metalness: .25 });
   const dark = new T.MeshStandardMaterial({ color: 0x15181c, roughness: .55, metalness: .4 });
   const glow = new T.MeshBasicMaterial({ color: 0x4cc764 });
-  const red = new T.MeshBasicMaterial({ color: 0xff5a4d });
   const disc = new T.MeshBasicMaterial({ color: 0xcfd6de, transparent: true, opacity: .1, side: T.DoubleSide, depthWrite: false });
   const flame = new T.MeshBasicMaterial({ color: 0x8dffa6, transparent: true, opacity: .75, blending: T.AdditiveBlending, depthWrite: false });
   const put = (to, geo, mat, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); to.add(m); return m; };
@@ -76,6 +75,8 @@ window.makeScene = (canvas) => {
   // drones
   const makeDrone = (i) => {
     const g = new T.Group(), props = []; scene.add(g);
+    // each drone has two LED pairs, each a bright core with a soft halo
+    const leds = [0, 1].map(() => ({ core: new T.MeshBasicMaterial(), halo: new T.MeshBasicMaterial({ transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false }) }));
     put(g, cap(.13, .16), shell, 0, .02, 0, 1, 1, .62).rotation.x = Math.PI / 2;
     put(g, new T.BoxGeometry(.2, .07, .26), dark, 0, -.08, 0);
     put(g, ball, dark, 0, -.06, .2, .055, .055, .055); put(g, ball, glow, 0, -.06, .245, .02, .02, .02);
@@ -83,21 +84,28 @@ window.makeScene = (canvas) => {
       const a = Math.PI / 4 + n * Math.PI / 2, x = Math.cos(a) * .42, z = Math.sin(a) * .42;
       const arm = put(g, cyl(.028, .035, .42), dark, x / 2, 0, z / 2); arm.rotation.set(0, -a, Math.PI / 2, 'YXZ');
       put(g, cyl(.055, .06, .1), shell, x, .03, z);
-      put(g, ball, n < 2 ? glow : red, x, -.04, z, .022, .022, .022);
+      const led = leds[n % 2];
+      put(g, ball, led.core, x * 1.08, -.035, z * 1.08, .042, .042, .042); put(g, ball, led.halo, x * 1.08, -.035, z * 1.08, .11, .11, .11);
       const p = new T.Group(); p.position.set(x, .1, z); g.add(p);
       put(p, new T.BoxGeometry(.5, .008, .04), dark); put(p, cyl(.25, .25, .004), disc); props.push(p);
     }
-    return { g, props, z: -9.5 - i * 2.4, a: R() * 9, b: R() * 9, sx: .13 + R() * .09, sy: .17 + R() * .1, vx: 0, vy: 0, x: 0, y: 0, ox: 0, oy: 0 };
+    return { g, props, leds, dir: 1, alert: 0, z: -9.5 - i * 2.4, a: R() * 9, b: R() * 9, sx: .13 + R() * .09, sy: .17 + R() * .1, vx: 0, vy: 0, x: 0, y: 0, ox: 0, oy: 0 };
   };
   const drones = [0, 1, 2, 3].map(makeDrone);
   const hover = (d, t, dt, px, py) => {
     const hh = -d.z * half, hw = hh * W / H, mx = (px / W * 2 - 1) * hw, my = -(py / H * 2 - 1) * hh;
     const tx = Math.sin(t * d.sx + d.a) * hw * .86, ty = Math.sin(t * d.sy + d.b) * hh * .72 + Math.sin(t * 1.9 + d.a) * .06;
-    const qx = d.x - mx, qy = d.y - my, q = Math.hypot(qx, qy) || 1, near = hh * .5;   // dodge the cursor
-    const f = px > -900 && q < near ? (1 - q / near) * 26 : 0;
-    d.vx += ((tx - d.x) * 2.2 - d.vx * 2.4 + qx / q * f) * dt; d.vy += ((ty - d.y) * 2.2 - d.vy * 2.4 + qy / q * f) * dt;
+    // LEDs: green going up, red going down, yellow and red in turn while the cursor is on the drone
+    const climb = Math.cos(t * d.sy + d.b); if (Math.abs(climb) > .12) d.dir = Math.sign(climb);
+    if (px > -900 && Math.hypot(d.x - mx, d.y - my) < Math.max(.75, hh * .2)) d.alert = t + .8;
+    d.vx += ((tx - d.x) * 2.2 - d.vx * 2.4) * dt; d.vy += ((ty - d.y) * 2.2 - d.vy * 2.4) * dt;
     d.x += d.vx * dt; d.y += d.vy * dt;
     if (!d.on) { d.on = 1; d.x = tx; d.y = ty; }
+    const warn = t < d.alert, half2 = (t * 2.5) % 1 < .5, on = (t * .9 + d.a) % 1 < .55 || !dt;
+    d.leds.forEach((l, n) => {
+      const hex = warn ? (half2 === !n ? 0xffc928 : 0xff3b30) : on ? (d.dir > 0 ? 0x35e06a : 0xff3b30) : 0x14181c;
+      l.core.color.setHex(hex).convertSRGBToLinear(); l.halo.color.copy(l.core.color); l.halo.opacity = warn ? .5 : on ? .34 : 0;
+    });
     d.g.position.set(d.x, d.y, d.z);
     const c = (n) => Math.max(-.6, Math.min(.6, n));
     d.g.rotation.set(.38 + c(d.vy * .1), Math.sin(t * .25 + d.a) * .7, c(-d.vx * .28));
