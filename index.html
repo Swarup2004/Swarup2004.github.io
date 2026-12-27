@@ -129,12 +129,13 @@ $('cells').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" style=
 const cells=[...$('cells').children],paint=n=>cells.forEach((b,i)=>b.classList.toggle('on',i<n)),show=()=>{paint(mine);cells.forEach((b,i)=>b.setAttribute('aria-pressed',i+1===mine));if(mine)$('score').textContent=`You gave it ${mine} out of 10. Thank you!`};
 cells.forEach((b,i)=>{b.onpointerenter=()=>paint(i+1);b.onclick=()=>{mine=i+1;try{localStorage.setItem('rating',mine)}catch{}show()}});$('cells').onpointerleave=show;show();
 
-// contact form: opens the visitor's own email app with the message filled in, so it comes from their address
+// contact form: opens Gmail in a new tab on computers and the email app on phones, with the message filled in, so it comes from the visitor's address
 $('mail').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),to=['swaruplaxmikant','gmail.com'].join('@'),su=`Portfolio message from ${v('sender')}`,body=`Hi Swarup, I'm ${v('sender')}.\nYou can reach me at ${v('reply')}.\n\nI wanted to say:\n${v('message')}`,q=encodeURIComponent;
-const said=$('said'),a=document.createElement('a'),b=document.createElement('button');a.textContent='Open in Gmail';a.target='_blank';a.rel='noopener';a.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(su)}&body=${q(body)}`;
+const said=$('said'),a=document.createElement('a'),m=document.createElement('a'),b=document.createElement('button'),phone=matchMedia('(hover:none)').matches;a.textContent='Open in Gmail';a.target='_blank';a.rel='noopener';a.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(su)}&body=${q(body)}`;
 b.type='button';b.textContent='Copy message';b.onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${to}\nSubject: ${su}\n\n${body}`);b.textContent='Copied'}catch{b.textContent=`Write to ${to}`}};
-said.replaceChildren('Your email app should open now. Press send there. Nothing opened? ',a,' or ',b);
-location.href=`mailto:${to}?subject=${q(su)}&body=${q(body.replace(/\n/g,'\r\n'))}`};
+m.textContent='Use my email app';m.href=`mailto:${to}?subject=${q(su)}&body=${q(body.replace(/\n/g,'\r\n'))}`;
+said.replaceChildren(phone?'Your email app should open now. Press send there. Nothing opened? ':'Gmail should open in a new tab. Press send there. Nothing opened? ',a,phone?' or ':', ',...(phone?[]:[m,' or ']),b);
+(phone?m:a).click()};
 
 // current page in the menu
 const links=[...document.querySelectorAll('nav a')],parts=[...document.querySelectorAll('section')],seen=new IntersectionObserver(()=>{const at=parts.find(p=>p.getBoundingClientRect().bottom>innerHeight/2)||parts.at(-1);$('gl').classList.toggle('dim',at.id!=='about');$('gl').classList.toggle('faint',at.id==='projects');links.forEach(a=>a.hash==='#'+at.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-50% 0px -50% 0px'});
